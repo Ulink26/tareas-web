@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ética y Leyes Científicas</title>
+<style>
+  @page { size: 400mm 600mm; margin: 0; }
+  :root{
+    --ink:#14213d; --paper:#f7f3ea; --muted:#5b6478;
+    --ley:#0f766e; --ley-soft:#d7efeb;
+    --cod:#b45309; --cod-soft:#fbe8cf;
+    --ref:#7c2d5b; --ref-soft:#f3dde9;
+    --line:#d9d2c3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:400mm;height:600mm;background:var(--paper);color:var(--ink);
+    font-family:"Inter",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .poster{width:400mm;height:600mm;display:flex;flex-direction:column;overflow:hidden}
+
+  /* HEADER */
+  header{flex-shrink:0;background:var(--ink);color:#fff;padding:11mm 20mm 9mm;position:relative;overflow:hidden}
+  header .kicker{font-size:14.6pt;letter-spacing:.18em;text-transform:uppercase;color:#9fb3d9;font-weight:600}
+  header h1{font-family:"Inter Display","Inter",sans-serif;font-size:52pt;line-height:1;font-weight:800;margin:3.5mm 0 3.5mm;letter-spacing:-.01em;max-width:290mm}
+  header h1 em{font-style:normal;color:#f4b860}
+  header .sub{font-size:16.3pt;color:#dfe6f3;font-weight:500}
+  header .who{margin-top:4mm;font-size:12.9pt;color:#9fb3d9;display:flex;gap:10mm}
+  header .who b{color:#fff;font-weight:600}
+  header svg.deco{position:absolute;right:18mm;top:12mm;width:62mm;height:62mm;opacity:.95}
+
+  main{padding:6mm 20mm 5mm;display:flex;flex-direction:column;gap:5mm}
+  section{border-radius:6mm;padding:6mm 8mm 7mm;position:relative}
+  .tag{display:inline-flex;align-items:center;gap:4mm;font-size:12.9pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:2mm 5mm;border-radius:3mm}
+  h2{font-family:"Inter Display","Inter",sans-serif;font-size:22pt;line-height:1.12;font-weight:800;margin:3mm 0 2.5mm}
+  p.lead{font-size:14.2pt;line-height:1.38;color:#2a3450}
+  p.lead b{color:var(--ink)}
+
+  /* LEY */
+  .ley{background:var(--ley-soft)}
+  .ley .tag{background:var(--ley)}
+  .ley h2{color:#0b4f4a}
+  .objeto{display:flex;gap:6mm;align-items:stretch;margin:3mm 0 4mm}
+  .objeto .q{flex:1;background:#fff;border-left:3mm solid var(--ley);border-radius:2mm;padding:3mm 6mm;font-size:14.2pt;line-height:1.38}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4.5mm}
+  .card{background:#fff;border-radius:3.5mm;padding:4mm 5mm;display:grid;grid-template-columns:12mm 1fr;column-gap:3.5mm;row-gap:2mm;align-items:center;align-content:start}
+  .card p{grid-column:1/-1}
+  .card .ic{width:12mm;height:12mm;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .ley .card .ic{background:var(--ley)}
+  .card .ic svg{width:8mm;height:8mm;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:14.2pt;font-weight:700;line-height:1.2}
+  .card p{font-size:11.7pt;line-height:1.36;color:#38415a}
+
+  /* CODIGO */
+  .cod{background:var(--cod-soft)}
+  .cod .tag{background:var(--cod)}
+  .cod h2{color:#7c3a06}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:4mm}
+  .pr{display:grid;grid-template-columns:auto 1fr;column-gap:3mm;align-items:baseline;align-content:start}
+  .pr p{grid-column:1/-1}
+  .pr{background:#fff;border-radius:3.5mm;padding:4mm 4.5mm 4.5mm;border-top:2.2mm solid var(--cod)}
+  .pr .n{font-family:"Inter Display","Inter",sans-serif;font-size:23.2pt;font-weight:800;color:var(--cod);line-height:1}
+  .pr h3{font-size:13.6pt;font-weight:700;margin:0 0 1.2mm}
+  .pr p{font-size:11.2pt;line-height:1.34;color:#38415a}
+
+  /* REFLEXION */
+  .ref{background:var(--ref-soft)}
+  .ref .tag{background:var(--ref)}
+  .ref h2{color:#5a1d41}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:4mm}
+  .col{background:#fff;border-radius:3.5mm;padding:5mm 6mm}
+  .col h3{font-size:14.6pt;font-weight:800;margin-bottom:2.5mm;color:#5a1d41}
+  .col ul{list-style:none;display:flex;flex-direction:column;gap:2.4mm}
+  .col li{font-size:11.9pt;line-height:1.36;color:#38415a;padding-left:6.5mm;position:relative}
+  .col li::before{content:"";position:absolute;left:0;top:2.2mm;width:3mm;height:3mm;border-radius:50%;background:var(--ref)}
+  .col li.minus::before{background:transparent;border:.6mm solid var(--ref)}
+  .col li b{color:var(--ink)}
+  .verdict{margin-top:5mm;display:grid;grid-template-columns:auto 1fr auto;gap:6mm;align-items:center;background:var(--ink);color:#fff;border-radius:4mm;padding:3.5mm 7mm}
+  .verdict .pill{display:flex;flex-direction:column;align-items:center;gap:1.5mm;width:50mm;text-align:center}
+  .verdict .pill svg{width:12mm;height:12mm;stroke:#f4b860;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .verdict .pill b{font-size:13.8pt}
+  .verdict .pill span{font-size:10.3pt;color:#b9c6e0}
+  .verdict p{font-size:13.8pt;line-height:1.4;text-align:center}
+  .verdict p em{font-style:normal;color:#f4b860;font-weight:700}
+
+  /* FOOTER */
+  footer{flex-shrink:0;margin-top:auto;border-top:.6mm solid var(--line);padding:4mm 20mm 6mm;background:#efe9dc}
+  footer h4{font-size:10.8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:2mm}
+  footer ol{padding-left:6mm;display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;row-gap:1.6mm}
+  footer li{font-size:9.1pt;line-height:1.35;color:#3a4256}
+  footer li b{color:var(--ink)}
+  footer .url{color:#1d4ed8;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="poster">
+
+<header>
+  <div class="kicker">Trabajo final · Ética profesional</div>
+  <h1>La ética y las leyes <em>científicas y tecnológicas</em></h1>
+  <div class="sub">Aguascalientes · Ingeniería en Sistemas Computacionales</div>
+  <div class="who"><span>Elaboró: <b>[Nombre completo]</b></span><span>Noviembre 2026</span></div>
+  <svg class="deco" viewBox="0 0 100 100" aria-hidden="true">
+    <!-- balanza: ley y ética -->
+    <g fill="none" stroke="#f4b860" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 14v66M34 86h32M20 30h60"/>
+      <circle cx="50" cy="12" r="3.2" fill="#f4b860"/>
+      <path d="M20 30 10 56h20zM80 30 70 56h20z"/>
+      <path d="M8 56q12 10 24 0M68 56q12 10 24 0"/>
+    </g>
+    <g fill="none" stroke="#9fb3d9" stroke-width="1.6" stroke-linecap="round">
+      <path d="M16 47h8M14 51h12"/>
+      <path d="M74 47l4 3 6-7"/>
+    </g>
+  </svg>
+</header>
+
+<main>
+
+<!-- 1. LEY -->
+<section class="ley">
+  <span class="tag">01 · La ley</span>
+  <h2>Ley de Ciencia, Tecnología, Innovación y Emprendimiento para el Desarrollo de la Sociedad del Conocimiento del Estado de Aguascalientes</h2>
+  <div class="objeto">
+    <div class="q"><b>Objeto (art. 1):</b> es de orden público e interés social y busca <b>garantizar el derecho humano a la ciencia</b>, así como planear, desarrollar, promover y consolidar la ciencia, la tecnología, la innovación y el emprendimiento para transformar a Aguascalientes en una <b>Sociedad del Conocimiento</b>.</div>
+  </div>
+  <div class="grid3">
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Derecho humano a la ciencia</h3>
+      <p>Reforma 2024 (arts. 1 y 3): toda persona debe acceder a los beneficios de la ciencia, con universalidad, interdependencia, indivisibilidad y progresividad.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div>
+      <h3>Autoridad rectora</h3>
+      <p>El Instituto de Ciencia y Tecnología del Estado aplica, interpreta y vigila la ley; promueve investigación, formación y difusión, sin fines de lucro.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg></div>
+      <h3>Vinculación</h3>
+      <p>Acciones conjuntas de los sectores educativo, productivo y gubernamental para convertir el conocimiento en empresas y empleo.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg></div>
+      <h3>Emprendimiento digital</h3>
+      <p>Capacitación, mentorías, habilidades digitales, ciberseguridad y cumplimiento normativo; apoyo a personas vulnerables para vender en línea.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.2-1.6M12 6v2M12 16v2"/></svg></div>
+      <h3>Financiamiento</h3>
+      <p>Fondo Estatal de Innovación Tecnológica: apoyos para transferir y adoptar tecnología, digitalizar MIPyMES y crear empresas de base tecnológica.</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/></svg></div>
+      <h3>Inteligencia artificial</h3>
+      <p>El Congreso ha dictaminado reformas para un uso ético y transparente de la IA en la investigación y para monitorear su impacto en el empleo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. CODIGO -->
+<section class="cod">
+  <span class="tag">02 · El código de ética</span>
+  <h2>Colegio de Ingenieros en Sistemas Computacionales para la Seguridad de la Información, Control Interno y Gobernanza, A.C. (CISCIG)</h2>
+  <p class="lead">Colegio registrado ante la Dirección General de Profesiones de la SEP (F-469, DGP/363-II/2019). Sus integrantes se comprometen a cumplir sus Estatutos y su Código de Ética, cuyos deberes se resumen en <b>ocho principios</b> (referencia: Código de Ética y Práctica Profesional de la Ingeniería de Software ACM/IEEE-CS):</p>
+  <div class="grid4">
+    <div class="pr"><div class="n">1</div><h3>Sociedad</h3><p>Actuar conforme al interés público, la seguridad y el bienestar de las personas.</p></div>
+    <div class="pr"><div class="n">2</div><h3>Cliente y empleador</h3><p>Servirles con honestidad sin dañar el interés público; guardar la confidencialidad.</p></div>
+    <div class="pr"><div class="n">3</div><h3>Producto</h3><p>Entregar sistemas probados y seguros, con los estándares más altos posibles.</p></div>
+    <div class="pr"><div class="n">4</div><h3>Juicio</h3><p>Integridad e independencia profesional; rechazar sobornos y conflictos de interés.</p></div>
+    <div class="pr"><div class="n">5</div><h3>Gestión</h3><p>Dirigir proyectos con estimaciones realistas, trato justo y respeto a la propiedad intelectual.</p></div>
+    <div class="pr"><div class="n">6</div><h3>Profesión</h3><p>Cuidar la reputación de la ingeniería; nunca usar software obtenido ilegalmente.</p></div>
+    <div class="pr"><div class="n">7</div><h3>Colegas</h3><p>Ser justo, reconocer el trabajo ajeno y apoyar el desarrollo de los compañeros.</p></div>
+    <div class="pr"><div class="n">8</div><h3>Uno mismo</h3><p>Aprender toda la vida y trabajar solo dentro de la propia competencia.</p></div>
+  </div>
+</section>
+
+<!-- 3. REFLEXION -->
+<section class="ref">
+  <span class="tag">03 · Reflexión</span>
+  <h2>¿Cómo me afecta la ley y el código me defiende?</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>La ley en mi desarrollo profesional</h3>
+      <ul>
+        <li><b>Oportunidad:</b> fondos, programas de emprendimiento digital y vinculación universidad–empresa para proyectos de software, datos y ciberseguridad.</li>
+        <li><b>Exigencia:</b> ya no basta con que el sistema funcione; debe ser seguro, transparente y respetar los derechos de las personas, sobre todo con IA.</li>
+        <li class="minus"><b>Límite:</b> es una ley de fomento; no dice cómo actuar si un cliente pide usar datos sin consentimiento u ocultar fallas, y la tecnología avanza más rápido que el Congreso.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>El código: defensa y alternativa</h3>
+      <ul>
+        <li><b>Llena vacíos:</b> el principio de Sociedad obliga a anteponer el bienestar público aunque ninguna norma lo exija todavía.</li>
+        <li><b>Respaldo para decir “no”:</b> el principio de Juicio justifica, ante un jefe o cliente, negarse a comprometer la integridad.</li>
+        <li><b>Gremio:</b> el colegio respalda, actualiza y da credibilidad al profesionista.</li>
+        <li class="minus"><b>Límite:</b> solo obliga a los afiliados y sus sanciones son internas; su fuerza depende de la convicción personal.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="verdict">
+    <div class="pill">
+      <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9M10 20V9M14 20V9M18 20V9M3 9l9-5 9 5z"/></svg>
+      <b>La ley</b><span>piso mínimo y rumbo</span>
+    </div>
+    <p>La ley me da <em>oportunidades</em>; el código me da <em>criterio</em> para aprovecharlas con responsabilidad. Se complementan.</p>
+    <div class="pill">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+      <b>El código</b><span>brújula diaria</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h4>Fuentes</h4>
+  <ol>
+    <li><b>Ley de Ciencia, Tecnología, Innovación y Emprendimiento para el Desarrollo de la Sociedad del Conocimiento del Estado de Aguascalientes.</b> Normateca del Gobierno del Estado: <span class="url">https://eservicios2.aguascalientes.gob.mx/NormatecaAdministrador/archivos/EDO-18-184.pdf</span></li>
+    <li><b>Colegio de Ingenieros en Sistemas Computacionales para la Seguridad de la Información, Control Interno y Gobernanza, A.C. (CISCIG).</b> <span class="url">https://www.ciscig.mx/</span></li>
+    <li><b>Congreso del Estado de Aguascalientes</b>, legislación vigente: <span class="url">https://congresoags.gob.mx/agenda_legislativa/leyes</span></li>
+    <li><b>ACM / IEEE-CS.</b> Código de Ética y Práctica Profesional de la Ingeniería de Software: <span class="url">https://acm.org/binaries/content/assets/code-of-ethics/se-code-spn.pdf</span></li>
+  </ol>
+</footer>
+
+</div>
+</body>
+</html>
