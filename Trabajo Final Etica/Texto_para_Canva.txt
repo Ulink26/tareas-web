@@ -1,0 +1,97 @@
+TEXTO PARA PEGAR EN LA PLANTILLA DE CANVA
+(Tamaño del diseño: 40 x 60 cm, vertical. Exportar como "PDF para imprimir".)
+Copia cada bloque en el cuadro de texto que corresponda de la plantilla.
+
+==================================================
+ENCABEZADO
+==================================================
+Trabajo final · Ética profesional
+
+LA ÉTICA Y LAS LEYES CIENTÍFICAS Y TECNOLÓGICAS
+
+Aguascalientes · Ingeniería en Sistemas Computacionales
+Elaboró: [Nombre completo] · Noviembre 2026
+
+==================================================
+01 · LA LEY
+==================================================
+Ley de Ciencia, Tecnología, Innovación y Emprendimiento para el Desarrollo de la Sociedad del Conocimiento del Estado de Aguascalientes
+
+Objeto (art. 1): es de orden público e interés social y busca garantizar el derecho humano a la ciencia, así como planear, desarrollar, promover y consolidar la ciencia, la tecnología, la innovación y el emprendimiento para transformar a Aguascalientes en una Sociedad del Conocimiento.
+
+Derecho humano a la ciencia
+Reforma 2024 (arts. 1 y 3): toda persona debe acceder a los beneficios de la ciencia, con universalidad, interdependencia, indivisibilidad y progresividad.
+
+Autoridad rectora
+El Instituto de Ciencia y Tecnología del Estado aplica, interpreta y vigila la ley; promueve investigación, formación y difusión, sin fines de lucro.
+
+Vinculación
+Acciones conjuntas de los sectores educativo, productivo y gubernamental para convertir el conocimiento en empresas y empleo.
+
+Emprendimiento digital
+Capacitación, mentorías, habilidades digitales, ciberseguridad y cumplimiento normativo; apoyo a personas vulnerables para vender en línea.
+
+Financiamiento
+Fondo Estatal de Innovación Tecnológica: apoyos para transferir y adoptar tecnología, digitalizar MIPyMES y crear empresas de base tecnológica.
+
+Inteligencia artificial
+El Congreso ha dictaminado reformas para un uso ético y transparente de la IA en la investigación y para monitorear su impacto en el empleo.
+
+==================================================
+02 · EL CÓDIGO DE ÉTICA
+==================================================
+Colegio de Ingenieros en Sistemas Computacionales para la Seguridad de la Información, Control Interno y Gobernanza, A.C. (CISCIG)
+
+Colegio registrado ante la Dirección General de Profesiones de la SEP (F-469, DGP/363-II/2019). Sus integrantes se comprometen a cumplir sus Estatutos y su Código de Ética, cuyos deberes se resumen en ocho principios (referencia: Código de Ética y Práctica Profesional de la Ingeniería de Software ACM/IEEE-CS):
+
+1. Sociedad
+Actuar conforme al interés público, la seguridad y el bienestar de las personas.
+
+2. Cliente y empleador
+Servirles con honestidad sin dañar el interés público; guardar la confidencialidad.
+
+3. Producto
+Entregar sistemas probados y seguros, con los estándares más altos posibles.
+
+4. Juicio
+Integridad e independencia profesional; rechazar sobornos y conflictos de interés.
+
+5. Gestión
+Dirigir proyectos con estimaciones realistas, trato justo y respeto a la propiedad intelectual.
+
+6. Profesión
+Cuidar la reputación de la ingeniería; nunca usar software obtenido ilegalmente.
+
+7. Colegas
+Ser justo, reconocer el trabajo ajeno y apoyar el desarrollo de los compañeros.
+
+8. Uno mismo
+Aprender toda la vida y trabajar solo dentro de la propia competencia.
+
+==================================================
+03 · REFLEXIÓN
+==================================================
+¿Cómo me afecta la ley y el código me defiende?
+
+La ley en mi desarrollo profesional
+• Oportunidad: fondos, programas de emprendimiento digital y vinculación universidad–empresa para proyectos de software, datos y ciberseguridad.
+• Exigencia: ya no basta con que el sistema funcione; debe ser seguro, transparente y respetar los derechos de las personas, sobre todo con IA.
+• Límite: es una ley de fomento; no dice cómo actuar si un cliente pide usar datos sin consentimiento u ocultar fallas, y la tecnología avanza más rápido que el Congreso.
+
+El código: defensa y alternativa
+• Llena vacíos: el principio de Sociedad obliga a anteponer el bienestar público aunque ninguna norma lo exija todavía.
+• Respaldo para decir "no": el principio de Juicio justifica, ante un jefe o cliente, negarse a comprometer la integridad.
+• Gremio: el colegio respalda, actualiza y da credibilidad al profesionista.
+• Límite: solo obliga a los afiliados y sus sanciones son internas; su fuerza depende de la convicción personal.
+
+Conclusión
+LA LEY: piso mínimo y rumbo · EL CÓDIGO: brújula diaria
+La ley me da oportunidades; el código me da criterio para aprovecharlas con responsabilidad. Se complementan.
+
+==================================================
+FUENTES (margen inferior)
+==================================================
+1. Ley de Ciencia, Tecnología, Innovación y Emprendimiento para el Desarrollo de la Sociedad del Conocimiento del Estado de Aguascalientes. Normateca del Gobierno del Estado: https://eservicios2.aguascalientes.gob.mx/NormatecaAdministrador/archivos/EDO-18-184.pdf
+2. Colegio de Ingenieros en Sistemas Computacionales para la Seguridad de la Información, Control Interno y Gobernanza, A.C. (CISCIG): https://www.ciscig.mx/
+3. Congreso del Estado de Aguascalientes, legislación vigente: https://congresoags.gob.mx/agenda_legislativa/leyes
+4. ACM / IEEE-CS. Código de Ética y Práctica Profesional de la Ingeniería de Software: https://acm.org/binaries/content/assets/code-of-ethics/se-code-spn.pdf
